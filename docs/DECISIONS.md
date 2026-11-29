@@ -242,3 +242,14 @@ The user's answers and rulings, newest last, each with its date.
   tags it. To the hub: its two lessons taken (mail it the day before a release, art to the site only once picked), and
   our package keeps the plain file names. To JK Resurrection: its correction accepted (its current launcher already
   used CreateProcessW when the batch warning came).
+- **2026-11-29 — JK Workbench's tiers map to the user's play installs; retail is for rare tests** (the user, answering
+  JK Workbench's mail-9d0f through us). "The limit remover is the "community" version of JK": `H:\Installed
+  Programs\jk` is the **vanilla** tier (stock JK with the thing and adjoin limit removers). The GOG play folder
+  (`H:\GOGLibrary\Star Wars Jedi Knight - Dark Forces 2`) is **retail**, but "there is a bug in retail and it cannot
+  run with 3d acceleration turned on. And that is bundled with the other Community improvements. So they actually
+  shouldn't even test on Retail under most cases". Measured the same day: the community `JK.EXE` is a 2008-04-30
+  build that loads `JK.dll`, whose strings add about 100 COG verbs and name no limit, so which file lifts the limits,
+  and to what, is still unknown. The answer to the workbench is docs/TESTING-IN-PLAY-INSTALLS.md.
+  - **A JK Workbench agent's go is once per test session** (the user's pick of three: per session, per launch, or
+    standing): one go for a batch of launches into a play folder through Gobinator, each cleaned up after.
+    Gobinator's own agents still ask before any run in a play folder (AGENTS.md).
