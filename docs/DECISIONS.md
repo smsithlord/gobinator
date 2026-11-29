@@ -248,7 +248,7 @@ The user's answers and rulings, newest last, each with its date.
   (`H:\GOGLibrary\Star Wars Jedi Knight - Dark Forces 2`) is **retail**, but "there is a bug in retail and it cannot
   run with 3d acceleration turned on. And that is bundled with the other Community improvements. So they actually
   shouldn't even test on Retail under most cases". Measured the same day: the community `JK.EXE` is a 2008-04-30
-  build that loads `JK.dll`, whose strings add about 100 COG verbs and name no limit, so which file lifts the limits,
+  build that loads `JK.dll`, whose strings name 119 COG verbs absent from GOG's retail `JK.EXE` and no limit, so which file lifts the limits,
   and to what, is still unknown. The answer to the workbench is docs/TESTING-IN-PLAY-INSTALLS.md.
   - **A JK Workbench agent's go is once per test session** (the user's pick of three: per session, per launch, or
     standing): one go for a batch of launches into a play folder through Gobinator, each cleaned up after.

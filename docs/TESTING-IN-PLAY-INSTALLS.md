@@ -17,10 +17,12 @@ dated), or **code** (read from Gobinator's source, `src/`).
   to the install Steam registered (docs/INSTALLS.md).
 - **What the community package is (measured).** Its `JK.EXE` is a rebuilt executable: version resource
   "2008-04-30", 1,393,408 bytes, against GOG's 1,388,032. It loads `JK.dll` (2008-04-22), which the GOG `JK.EXE`
-  does not name. `JK.dll` exports `InitNewCogVerbs`, `InitNewCogMessages` and `OnCogFrame`. Its strings name about
-  100 COG verbs that retail does not have, such as `getthingattachsurface`, `setcamerafov`, `setthingmesh`,
-  `setthingsector`, `setthingrespawn` and `getthingairdrag`. Nothing in its strings names a limit. So which file lifts
-  the thing and adjoin limits, and to what numbers, is still unknown (tiers.md's open question stands).
+  does not name. `JK.dll` exports `InitNewCogVerbs`, `InitNewCogMessages` and `OnCogFrame`. Its strings hold 119
+  names shaped like COG verbs, such as `getthingattachsurface`, `setcamerafov`, `setthingmesh`, `setthingsector`,
+  `setthingrespawn` and `getthingairdrag`, and **none of the 119 is in GOG's retail `JK.EXE`**. The same search does
+  find retail's own verbs there (`getthingpos`, `playsoundthing`, `getsithmode`). Nothing in `JK.dll`'s strings names
+  a limit. So which file lifts the thing and adjoin limits, and to what numbers, is still unknown (tiers.md's open
+  question stands).
   - **This matters for the tier checker.** A vanilla-tier project could call one of those verbs, pass in the user's
     JK, and do nothing in any other JK. Unless the user rules otherwise, treat them as not part of vanilla.
   - Identity, for a later check that it has not changed: `JK.EXE` sha256
@@ -77,8 +79,8 @@ then never loaded or touched. Neither play folder has a `mod` folder today (meas
 
 ## What Gobinator writes into the install
 
-Measured on 2026-11-29, with the released EXE kept outside a throwaway install and the fake JK named `JK.EXE`
-(19 checks, all passed):
+Measured on 2026-11-29 by `tests/check-play-install-flow.ps1`, with the released EXE kept outside a throwaway install
+in TEMP and the fake JK named `JK.EXE` (18 checks, all passed):
 
 - `Episode\<GOB>`: the copy. It is skipped if `Episode` already holds a file of that name with the same content. If
   a different file has that name, the copy is named `<name>_2.GOB`. **Gobinator never removes the copy.**
@@ -122,18 +124,21 @@ over the whole episode list; none of the four does.
 
 ## Retail-style JK: what to expect
 
-- **Admin rights.** On this machine, Windows starts a program named `JK.EXE` with admin rights, and silently.
-  Measured: our fake JK, named `JK.EXE` in a TEMP folder, was started elevated. Gobinator logs `started with admin
-  rights, which Windows said it needs` (code: CreateProcessW returns ERROR_ELEVATION_REQUIRED, and Gobinator falls
-  back to ShellExecuteEx). GOG's own `JK.EXE` did the same on its copy in October. Why the name triggers it was not
-  checked; GOG's compatibility database is the likely source. So expect both tiers' `JK.EXE` to run elevated.
+- **Admin rights.** This machine has a compatibility database installed for the file name `JK.EXE`, matching any
+  program of that name, wherever it is (read from the registry, `AppCompatFlags\Custom\JK.EXE`). It is
+  `C:\Windows\AppPatch\CustomSDB\{2c4b52b6-…}.sdb`, "Jedi Knight: Dark Forces II", with the fixes EmulateHeap,
+  IgnoreAltTab and WinXPSp2, and GOG's installer is the likely source. Measured: our fake JK, named `JK.EXE` in a TEMP
+  folder, was started with admin rights, silently. Gobinator logs `started with admin rights, which Windows said it
+  needs` (code: CreateProcessW returns ERROR_ELEVATION_REQUIRED, and Gobinator falls back to ShellExecuteEx). GOG's
+  `JK.EXE` did the same on its copy in October. That the database causes the elevation is an inference (no control
+  run under another name). Either way, expect both tiers' `JK.EXE` to run elevated.
   - A script without admin rights cannot close the game. The user closes it.
   - Wait for the exit by polling the process list (`Get-Process -Name JK`), then clean up.
 - **Shared settings.** Retail-style JK keeps its settings in the registry, under `HKLM\SOFTWARE\WOW6432Node\LucasArts
   Entertainment Company\JediKnight`, shared by every retail-style JK on the machine. A run without admin rights sees
-  a copy of that key in `HKCU\Software\Classes\VirtualStore`. Display, sound and 3D settings are shared too, so
-  switching 3D off for a retail test switches it off for the community JK, and the user has to turn it back on. Player
-  profiles are per folder (`player\`).
+  a copy of that key in `HKCU\Software\Classes\VirtualStore`. Display, sound and 3D settings live there, so expect
+  that switching 3D off for a retail test switches it off for the community JK too, and the user has to turn it back
+  on (inferred from the shared key; not checked). Player profiles are per folder (`player\`).
 - **3D acceleration.** The community package renders through dgVoodoo (`DDraw.dll` and `D3DImm.dll` in its folder).
   Retail cannot use 3D acceleration (the user, above).
 - **Multiplayer.** The community package carries an IPX wrapper. Windows Firewall may ask once when JK first hosts.
