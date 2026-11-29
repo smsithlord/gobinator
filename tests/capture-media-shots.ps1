@@ -14,7 +14,10 @@
 #
 # Everything it adds to the test install's episode folder is removed again at the end. Gobinator starts the fake JK
 # here, not OpenJKDF2: starting the desktop OpenJKDF2 opens a game window, and that waits for the user's go.
+# The harness and core are the pinned 0.2.0 pair OpenJKDF2 Libretro keeps for our release checks (its mail-njpa,
+# 2026-11-08): nothing in that folder is rebuilt, while its build folders change with every merge.
 param(
+    [string]$Pinned = 'G:\Documents Sym Links\GitHub\openjkdf2_libretro\pinned\0.2.0',
     [string]$Libretro = 'G:\Documents Sym Links\GitHub\openjkdf2_libretro',
     [string]$Release = 'G:\Documents Sym Links\GitHub\openjkdf2_libretro\website\dist\cogfactory\gen2\downloads\releases\p71-crab-factory\f0179c29c427983a6185\p71-crab-factory.zip'
 )
@@ -22,8 +25,8 @@ param(
 $ErrorActionPreference = 'Stop'
 $Repo = [IO.Path]::GetFullPath("$PSScriptRoot\..")
 $Jk = "$Repo\testinstall\openjkdf2"
-$Harness = "$Libretro\build_harness\Release\openjkdf2_harness.exe"
-$Core = "$Libretro\build_libretro\Release\openjkdf2_libretro.dll"
+$Harness = "$Pinned\harness\openjkdf2_harness.exe"
+$Core = "$Pinned\core\openjkdf2_libretro.dll"
 foreach ($f in "$Jk\resource\Res2.gob", "$Jk\episode\JK1.GOB", $Release, $Harness, $Core, "$Repo\build\Release\gobinator.exe") {
     if (-not (Test-Path -LiteralPath $f)) { throw "missing: $f (build, and run make-openjkdf2-install.ps1)" }
 }

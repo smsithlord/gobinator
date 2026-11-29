@@ -12,14 +12,16 @@
 #
 # The engine is openjkdf2_libretro's headless harness and core (the jk-content skill), used read-only;
 # --content-path mounts mod exactly as the desktop EXE's -path does. The test install is put back as it was.
-param([string]$Libretro = 'G:\Documents Sym Links\GitHub\openjkdf2_libretro')
+# The harness and core are the pinned 0.2.0 pair OpenJKDF2 Libretro keeps for our release checks (its mail-njpa,
+# 2026-11-08): nothing in that folder is rebuilt, while its build folders change with every merge.
+param([string]$Pinned = 'G:\Documents Sym Links\GitHub\openjkdf2_libretro\pinned\0.2.0')
 
 $ErrorActionPreference = 'Stop'
 $Repo = [IO.Path]::GetFullPath("$PSScriptRoot\..")
 $Jk = "$Repo\testinstall\openjkdf2"
 $Gob = "$Repo\testinstall\fixtures\P03.GOB"
-$Harness = "$Libretro\build_harness\Release\openjkdf2_harness.exe"
-$Core = "$Libretro\build_libretro\Release\openjkdf2_libretro.dll"
+$Harness = "$Pinned\harness\openjkdf2_harness.exe"
+$Core = "$Pinned\core\openjkdf2_libretro.dll"
 foreach ($f in "$Jk\resource\Res2.gob", "$Jk\episode\JK1.GOB", $Gob, $Harness, $Core) {
     if (-not (Test-Path -LiteralPath $f)) { throw "missing: $f (run make-openjkdf2-install.ps1)" }
 }
