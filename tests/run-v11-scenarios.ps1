@@ -129,12 +129,18 @@ function Run($t, $gob, $cwd) {
     if ($gob) { $sp.ArgumentList = '"' + $gob + '"' }
     $p = Start-Process @sp
     $p.WaitForExit()
-    for ($i = 0; $i -lt 30 -and -not (Test-Path $log); $i++) { Start-Sleep -Milliseconds 100 }
     $gl = "$($t.Jk)\gobinator.log"
+    $glText = if (Test-Path $gl) { (Get-Content -LiteralPath $gl -Encoding UTF8) -join "`n" } else { '' }
+    # Exit 0 means gobinator.exe started JK (main.cpp returns 0 only after Launch), so wait up to 3 s for the fake's
+    # record, in the JK folder the log names: a folder the player chose (V) is not the one gobinator.exe sits in.
+    # Any other exit code means it did not; a 0.3 s look still catches a JK started by mistake (gob-gvfz).
+    $folder = if ($glText -match '(?m)^JK folder: (.+)$') { $Matches[1].Trim() } else { $t.Jk }
+    $tries = if ($p.ExitCode -eq 0) { 30 } else { 3 }
+    for ($i = 0; $i -lt $tries -and -not (Test-Path "$folder\launched.txt"); $i++) { Start-Sleep -Milliseconds 100 }
     return @{
         Exit     = $p.ExitCode
         Launched = if (Test-Path $log) { (Get-Content -LiteralPath $log -Encoding UTF8) -join "`n" } else { '' }
-        Log      = if (Test-Path $gl) { (Get-Content -LiteralPath $gl -Encoding UTF8) -join "`n" } else { '' }
+        Log      = $glText
     }
 }
 
