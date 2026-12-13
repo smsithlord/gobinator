@@ -259,7 +259,9 @@ The user's answers and rulings, newest last, each with its date.
   as a new folder beside `pinned\0.2.0`, rather than reading its build folders again. Those folders are rebuilt
   under us, and that is why we pinned on 2026-11-29 (gob-44om). Before answering we ran
   `tests\run-openjkdf2-boot.ps1` on a scratch copy of today's core (sha256 c7874b67…) with the unchanged harness,
-  and all 9 checks passed. The four scripts move to the new folder when its path arrives (gob-9t9o, mail-cc47).
+  and all 9 checks passed. They froze that exact DLL the same day as `pinned\master-db1f71c7` (their master with
+  08ebbaa0), and the four scripts read it now (gob-9t9o): the boot check passes all 9 checks on it, and both design
+  experiments give their designed answers.
   On the desktop nothing changes. v0.9.9 is still upstream's latest release, so the README, the packaged ini and
   the test installs stay on it. The switches Gobinator passes are unchanged on master. Master adds `-character
   <name>`, which would let a hosted multiplayer episode start as the player's own character instead of Kyle at

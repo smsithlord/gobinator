@@ -12,9 +12,11 @@
 #
 # The engine is openjkdf2_libretro's headless harness and core (the jk-content skill), used read-only;
 # --content-path mounts mod exactly as the desktop EXE's -path does. The test install is put back as it was.
-# The harness and core are the pinned 0.2.0 pair OpenJKDF2 Libretro keeps for our release checks (its mail-njpa,
-# 2026-11-08): nothing in that folder is rebuilt, while its build folders change with every merge.
-param([string]$Pinned = 'G:\Documents Sym Links\GitHub\openjkdf2_libretro\pinned\0.2.0')
+# The harness and core are a pinned pair OpenJKDF2 Libretro keeps for our release checks: since 2026-12-12 its
+# master db1f71c7, with upstream OpenJKDF2 08ebbaa0 (its ojl-tvel; pinned\0.2.0 before, its mail-njpa). Nothing in
+# that folder is rebuilt, while its build folders change with every merge. Key taps run on a fixed step
+# (timestep 20fps): under --pace turbo this core can miss a tap otherwise (its ojl-il0t).
+param([string]$Pinned = 'G:\Documents Sym Links\GitHub\openjkdf2_libretro\pinned\master-db1f71c7')
 
 $ErrorActionPreference = 'Stop'
 $Repo = [IO.Path]::GetFullPath("$PSScriptRoot\..")

@@ -14,10 +14,12 @@
 #
 # Everything it adds to the test install's episode folder is removed again at the end. Gobinator starts the fake JK
 # here, not OpenJKDF2: starting the desktop OpenJKDF2 opens a game window, and that waits for the user's go.
-# The harness and core are the pinned 0.2.0 pair OpenJKDF2 Libretro keeps for our release checks (its mail-njpa,
-# 2026-11-08): nothing in that folder is rebuilt, while its build folders change with every merge.
+# The harness and core are a pinned pair OpenJKDF2 Libretro keeps for our release checks: since 2026-12-12 its
+# master db1f71c7, with upstream OpenJKDF2 08ebbaa0 (its ojl-tvel; pinned\0.2.0 before, its mail-njpa). Nothing in
+# that folder is rebuilt, while its build folders change with every merge. Key taps run on a fixed step
+# (timestep 20fps): under --pace turbo this core can miss a tap otherwise (its ojl-il0t).
 param(
-    [string]$Pinned = 'G:\Documents Sym Links\GitHub\openjkdf2_libretro\pinned\0.2.0',
+    [string]$Pinned = 'G:\Documents Sym Links\GitHub\openjkdf2_libretro\pinned\master-db1f71c7',
     [string]$Libretro = 'G:\Documents Sym Links\GitHub\openjkdf2_libretro',
     [string]$Release = 'G:\Documents Sym Links\GitHub\openjkdf2_libretro\website\dist\cogfactory\gen2\downloads\releases\p71-crab-factory\f0179c29c427983a6185\p71-crab-factory.zip'
 )
