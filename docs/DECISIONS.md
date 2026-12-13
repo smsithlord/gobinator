@@ -253,3 +253,15 @@ The user's answers and rulings, newest last, each with its date.
   - **A JK Workbench agent's go is once per test session** (the user's pick of three: per session, per launch, or
     standing): one go for a batch of launches into a play folder through Gobinator, each cleaned up after.
     Gobinator's own agents still ask before any run in a play folder (AGENTS.md).
+- **2026-12-12 — Catching up with upstream OpenJKDF2: a new frozen pin for the release checks, not the live build**
+  (the user: "OpenJKDF2 has moved upstream. We should catch up"; OpenJKDF2 Libretro's mail-k47a offered two ways).
+  Its core now carries upstream master 08ebbaa0, 279 commits past v0.9.9. We asked for option 2, today's core frozen
+  as a new folder beside `pinned\0.2.0`, rather than reading its build folders again. Those folders are rebuilt
+  under us, and that is why we pinned on 2026-11-29 (gob-44om). Before answering we ran
+  `tests\run-openjkdf2-boot.ps1` on a scratch copy of today's core (sha256 c7874b67…) with the unchanged harness,
+  and all 9 checks passed. The four scripts move to the new folder when its path arrives (gob-9t9o, mail-cc47).
+  On the desktop nothing changes. v0.9.9 is still upstream's latest release, so the README, the packaged ini and
+  the test installs stay on it. The switches Gobinator passes are unchanged on master. Master adds `-character
+  <name>`, which would let a hosted multiplayer episode start as the player's own character instead of Kyle at
+  rank 0 (README). It is unreleased, and an invalid name makes the game exit, so using it is the user's call for a
+  later version.
